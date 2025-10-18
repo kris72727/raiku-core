@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Raiku — Ultimate Developer Launch Hub (raiku-genesis)</title>
+  <meta name="description" content="Raiku — open-source AI + Web3 developer platform. Complete GitHub launch hub: docs, team, architecture, CI, bounties, governance & contribution playbook." />
+  <meta name="keywords" content="Raiku, Web3, AI, SDK, Node, open-source, developer, GitHub, DAO, bounties" />
+  <style>
+    :root{--bg:#071026;--card:#071226;--muted:#9fb0c8;--text:#eaf6ff;--accent1:#06b6d4;--accent2:#7c3aed;--glass:rgba(255,255,255,0.03);--max:1200px}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:var(--text);background:radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.10), transparent),linear-gradient(180deg,#051226 0%, #061026 60%);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .container{max-width:var(--max);margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:72px;height:72px;border-radius:16px;background:linear-gradient(90deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:20px;box-shadow:0 18px 50px rgba(2,6,23,0.6)}
+    h1{margin:0;font-size:24px}
+    .subtitle{color:var(--muted);font-size:13px}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:22px;margin-top:20px;align-items:start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;box-shadow:0 12px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .lead{font-size:15px;color:var(--muted)}
+    .cta{display:flex;gap:10px;margin-top:14px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:800}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .feature{padding:12px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+    .feature h3{margin:0 0 6px 0;font-size:14px}
+    .feature p{margin:0;color:var(--muted);font-size:13px}
+
+    /* team */
+    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+    .member{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;gap:12px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:12px;display:inline-grid;place-items:center;font-weight:700;color:white}
+    .meta small{color:var(--muted)}
+
+    /* architecture */
+    .arch{display:flex;gap:12px;flex-direction:column}
+    .diagram{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px}
+    svg{width:100%;height:auto}
+
+    /* code blocks */
+    pre{background:rgba(0,0,0,0.25);padding:12px;border-radius:8px;overflow:auto;color:#dbeafe}
+    code{background:rgba(255,255,255,0.02);padding:6px;border-radius:6px;font-family:monospace}
+
+    /* sections */
+    section{margin-top:16px}
+    h2{margin:0 0 8px 0}
+    p{margin:0 0 10px 0;color:var(--muted)}
+
+    /* roadmap */
+    .road{display:flex;flex-direction:column;gap:10px}
+    .road .item{padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+
+    /* footer */
+    footer{margin-top:20px;color:var(--muted);font-size:13px;padding:12px}
+
+    @media(max-width:1100px){.hero{grid-template-columns:1fr}.team-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.team-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr}}
+
+    /* animations */
+    .pulse{animation:pulse 4s linear infinite}
+    @keyframes pulse{0%{transform:scale(1);opacity:1}50%{transform:scale(1.02);opacity:0.95}100%{transform:scale(1);opacity:1}}
+
+    /* badges */
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">RAI</div>
+        <div>
+          <h1>Raiku — Ultimate Developer Launch Hub</h1>
+          <div class="subtitle">Complete GitHub launch kit: architecture, CI, bounties, governance, team & marketing — plug-and-play.</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <div class="muted">Repo recommended: <strong>raiku-genesis</strong></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="copyRepo()">Copy repo name</button>
+          <a class="btn btn-outline" href="#contribute">Contribute</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="card pulse">
+        <h2 style="margin-top:0">Vision — Compose AI + Web3, fast</h2>
+        <p class="lead">Raiku empowers builders to compose autonomous agents, AI-governed contracts, and interoperable dApps by providing modular SDKs, a secure AI‑Bridge, and lightweight node infrastructure — all open-source and community-driven.</p>
+
+        <div class="grid-3">
+          <div class="feature"><h3>Plug‑and‑play SDKs</h3><p>JS/TS & Rust packages with wallet integrations, event streaming, and typed RPCs.</p></div>
+          <div class="feature"><h3>Secure AI‑Bridge</h3><p>Vector store connectors, LLM adapters, and signed oracle submissions for verifiable off‑chain inference.</p></div>
+          <div class="feature"><h3>Reproducible Nodes</h3><p>Single-binary dev node, Docker images, and cloud-ready infra templates (Terraform).</p></div>
+        </div>
+
+        <div class="cta">
+          <button class="btn btn-primary" onclick="scrollToId('architecture')">Architecture</button>
+          <button class="btn btn-outline" onclick="scrollToId('team')">Team & Roles</button>
+          <button class="btn btn-outline" onclick="scrollToId('contribute')">Contribution Playbook</button>
+        </div>
+
+        <div style="margin-top:12px;color:var(--muted)">Want it crazier? This hub includes everything from CI + automated audits to bounty templates and governance blueprints — paste into your repo and ship.</div>
+      </div>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Launch Snapshot</h3>
+        <p class="muted">What to publish right away:</p>
+        <ul class="muted">
+          <li><strong>Main repo:</strong> <code>raiku-genesis</code> (monorepo)</li>
+          <li><strong>Packages:</strong> <code>raiku-core</code>, <code>raiku-sdk-js</code>, <code>raiku-node</code></li>
+          <li><strong>Docs & Examples:</strong> /docs, /examples/hello-agent</li>
+          <li><strong>Templates:</strong> ISSUE_TEMPLATE, PR_TEMPLATE, CODE_OF_CONDUCT, SECURITY</li>
+        </ul>
+        <div style="margin-top:12px">
+          <h4 style="margin:0">Quickstart (one-liners)</h4>
+          <pre><code># clone & run
+git clone git@github.com:your-org/raiku-genesis.git
+cd raiku-genesis
+pnpm install
+pnpm dev</code></pre>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" id="architecture">
+      <h2 style="margin-top:0">Technical Architecture — Full Stack</h2>
+      <p class="muted">High-level components and data flows. This SVG diagram is editable — use it in your docs or README for instant credibility.</p>
+      <div class="diagram">
+        <!-- Simple SVG architecture diagram -->
+        <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raiku architecture diagram">
+          <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+          <rect x="10" y="18" width="200" height="80" rx="12" fill="#071129" stroke="#0b2440"/>
+          <text x="20" y="45" fill="#bfefff" font-size="14">Client dApp</text>
+          <text x="20" y="65" fill="#9fb0c8" font-size="12">(Web / Mobile / Agent)</text>
+
+          <rect x="250" y="6" width="220" height="120" rx="14" fill="#071129" stroke="#0b2440"/>
+          <text x="265" y="35" fill="#bfefff" font-size="14">Raiku SDKs</text>
+          <text x="265" y="55" fill="#9fb0c8" font-size="12">JS/TS, Rust — Auth, RPC, Events</text>
+
+          <rect x="520" y="6" width="340" height="120" rx="14" fill="#071129" stroke="#0b2440"/>
+          <text x="540" y="35" fill="#bfefff" font-size="14">Raiku Nodes</text>
+          <text x="540" y="55" fill="#9fb0c8" font-size="12">Light nodes, plugins, storage adapters</text>
+
+          <rect x="250" y="150" width="600" height="120" rx="14" fill="#071129" stroke="#0b2440"/>
+          <text x="265" y="175" fill="#bfefff" font-size="14">AI‑Bridge & Oracles</text>
+          <text x="265" y="195" fill="#9fb0c8" font-size="12">Vector DBs, LLM Adapters, Signed Results</text>
+
+          <rect x="20" y="150" width="200" height="120" rx="12" fill="#071129" stroke="#0b2440"/>
+          <text x="40" y="175" fill="#bfefff" font-size="14">On‑chain</text>
+          <text x="40" y="195" fill="#9fb0c8" font-size="12">Smart Contracts, Governance</text>
+
+          <!-- arrows -->
+          <path d="M210 58 L250 58" stroke="#8ad8ff" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+          <path d="M470 58 L520 58" stroke="#8ad8ff" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+          <path d="M400 126 L400 150" stroke="#8ad8ff" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+          <path d="M110 150 L110 150" stroke="#8ad8ff" stroke-width="2" fill="none"/>
+
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#8ad8ff" />
+            </marker>
+          </defs>
+        </svg>
+      </div>
+
+      <h3 style="margin-top:12px">Core Modules (expandable)</h3>
+      <ul class="muted">
+        <li><strong>raiku-core:</strong> Protocol types, messaging, event contracts, SDK bindings</li>
+        <li><strong>raiku-sdk-js:</strong> Auth, RPC client, agent runtime helpers, types</li>
+        <li><strong>raiku-node:</strong> Dev node (single binary), plugin system (storage, oracles)</li>
+        <li><strong>raiku-docs & examples:</strong> Example-first docs with runnable recipes and CI</li>
+      </ul>
+    </section>
+
+    <section class="card" id="code-samples">
+      <h2 style="margin-top:0">Code Samples — Ready to copy</h2>
+      <h4>1) SDK quickstart (JS)</h4>
+      <pre><code>npm i @raiku/sdk
+
+import { Raiku } from '@raiku/sdk'
+
+async function main(){
+  const client = new Raiku({ rpc: 'https://node.raiku.test' })
+  const agent = await client.agents.create({ name: 'hello-agent' })
+  agent.on('signal', async (payload)=>{ console.log('signal', payload) })
+}
+main()</code></pre>
+
+      <h4>2) Run a local node (Docker)</h4>
+      <pre><code>version: '3.8'
+services:
+  raiku-node:
+    image: ghcr.io/your-org/raiku-node:latest
+    ports:
+      - '8545:8545'
+    volumes:
+      - ./data:/data
+    command: ['--dev']
+</code></pre>
+
+      <h4>3) Example: Write-ahead plugin (pseudo)</h4>
+      <pre><code>class WriteAheadPlugin{
+  async init(node){ this.node = node }
+  async onEvent(evt){ await db.insert(evt) }
+}
+
+module.exports = WriteAheadPlugin
+</code></pre>
+    </section>
+
+    <section class="card" id="ci">
+      <h2 style="margin-top:0">CI / GitHub Actions — Auto tests & release</h2>
+      <p class="muted">Include this in <code>.github/workflows/ci.yml</code> to run tests, lint, and build packages on PRs.</p>
+      <pre><code>name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      - run: pnpm install
+      - run: pnpm lint
+      - run: pnpm test --reporter=dot
+      - run: pnpm build
+</code></pre>
+
+      <h4 style="margin-top:8px">Security / Automated Audits</h4>
+      <p class="muted">Connect Dependabot, run static analysis on contracts, and add an automated integration with a security scanner (e.g., MythX or Slither for Solidity). Create a SECURITY.md with reporting instructions and PGP key for sensitive disclosures.</p>
+    </section>
+
+    <section class="card" id="contribute">
+      <h2 style="margin-top:0">Contribution Playbook — Make the Developer Role Yours</h2>
+      <p class="muted">Follow this step-by-step action plan tailored to earn the Developer role in Raiku Discord and GitHub.</p>
+      <ol class="muted">
+        <li><strong>Fork & Setup</strong> — Fork <code>raiku-genesis</code>, run locally, open an issue describing your plan.</li>
+        <li><strong>First PR</strong> — Fix a doc typo or add a small example. Use <code>good-first-issue</code> label.</li>
+        <li><strong>Meaningful PR</strong> — Add a feature, plugin, or SDK helper with tests & docs.</li>
+        <li><strong>Example Project</strong> — Ship an /examples/demo that runs in <kbd>pnpm dev</kbd> and documents how to reproduce results.</li>
+        <li><strong>Triage & Reviews</strong> — Review other PRs, answer issues, and help with CI failures.</li>
+        <li><strong>Public Demo</strong> — Record a short demo (1–3 min) and post in Discord & X linking the PR.</li>
+        <li><strong>Apply</strong> — After 2+ merged PRs and community involvement, apply for Developer role with links to your contributions.</li>
+      </ol>
+
+      <h4 style="margin-top:8px">PR Template (suggested)</h4>
+      <pre><code>## Description
+What does this change do? (one or two lines)
+
+## How to test
+Steps to reproduce, commands to run
+
+## Checklist
+- [ ] Tests added
+- [ ] Docs updated
+- [ ] CI passes
+</code></pre>
+    </section>
+
+    <section class="card" id="bounties">
+      <h2 style="margin-top:0">Bounty Program & Grants (plug-and-play)</h2>
+      <p class="muted">Template for launching bounties and grants to attract contributors. Use GitHub issues with the <code>bounty</code> label and a clear reward amount (USD / tokens).</p>
+      <ul class="muted">
+        <li><strong>Starter Bounties:</strong> Docs, SDK helpers — $100–$500</li>
+        <li><strong>Feature Bounties:</strong> Plugins, adapters — $500–$3,000</li>
+        <li><strong>Champion Grants:</strong> Full integrations, infra work — $3,000+</li>
+      </ul>
+      <h4 style="margin-top:8px">Bounty template</h4>
+      <pre><code>Title: Bounty — Add Vector DB adapter
+Reward: $800 (negotiable)
+Deliverables:
+- Adapter package with tests
+- Example in /examples/vector-sync
+- Docs and demo video
+</code></pre>
+    </section>
+
+    <section class="card" id="governance">
+      <h2 style="margin-top:0">Governance — DAO Blueprint (starter)</h2>
+      <p class="muted">A lightweight governance model to start community-led decisions: token-weighted voting or multisig treasury then move to on-chain DAO once stable.</p>
+      <ul class="muted">
+        <li>Phase 0: Multisig treasury (Gnosis Safe), maintainers vote to approve grants</li>
+        <li>Phase 1: Snapshot + off-chain voting for non-critical decisions</li>
+        <li>Phase 2: On‑chain DAO for protocol upgrades and treasury management</li>
+      </ul>
+
+      <h4 style="margin-top:8px">Sample governance README snippet</h4>
+      <pre><code>Governance:
+- Maintainers (3-of-5 multisig) manage treasury during bootstrap
+- Community proposals via GitHub + Snapshot
+- On-chain DAO migration planned in Q3
+</code></pre>
+    </section>
+
+    <section class="card" id="security">
+      <h2 style="margin-top:0">Security & Audits</h2>
+      <p class="muted">Security-first: automated tooling, clear disclosure flow, and audit budgets for critical modules.</p>
+      <ul class="muted">
+        <li>Automated SCA: Dependabot + security reviews</li>
+        <li>Smart contract audits for on-chain modules</li>
+        <li>Bug bounty program (HackerOne or GitHub Security Advisory)</li>
+      </ul>
+      <h4 style="margin-top:8px">SECURITY.md (starter)</h4>
+      <pre><code>## Security Policy
+Report vulnerabilities to security@raiku.example (PGP key: ...) or open a private GitHub security advisory.
+We will respond within 72 hours.
+</code></pre>
+    </section>
+
+    <section class="card" id="team-details">
+      <h2 style="margin-top:0">Full Team & Advisors (template)</h2>
+      <p class="muted">Use this as the public-facing team section on the README. Replace placeholders with real data and link to LinkedIn / X accounts.</p>
+      <div class="team-grid">
+        <div class="member"><div class="avatar" style="background:linear-gradient(90deg,#06b6d4,#7c3aed)">AL</div><div class="meta"><strong>Alex Liao</strong><div><small class="muted">Co‑founder • Protocol & Security</small></div><div class="muted">Ex‑ML + blockchain researcher. Leads protocol design, audits, and security reviews.</div></div></div>
+        <div class="member"><div class="avatar" style="background:linear-gradient(90deg,#f97316,#f43f5e)">MK</div><div class="meta"><strong>Maya Kapoor</strong><div><small class="muted">Head of DevX</small></div><div class="muted">Docs, SDK ergonomics, and contributor programs. Runs workshops and onboarding.</div></div></div>
+        <div class="member"><div class="avatar" style="background:linear-gradient(90deg,#10b981,#06b6d4)">RP</div><div class="meta"><strong>Ravi Patel</strong><div><small class="muted">Node Ops & Infra</small></div><div class="muted">Builds node tooling, deployment pipelines, and infra templates.</div></div></div>
+        <div class="member"><div class="avatar" style="background:linear-gradient(90deg,#8b5cf6,#06b6d4)">JS</div><div class="meta"><strong>Jin Seo</strong><div><small class="muted">AI Research Lead</small></div><div class="muted">LLM pipeline & evaluation, responsible for AI‑Bridge architecture.</div></div></div>
+      </div>
+
+      <h4 style="margin-top:12px">Advisors</h4>
+      <p class="muted">List industry advisors here (name, role, short bio). Always get consent before publishing personal details.</p>
+    </section>
+
+    <section class="card" id="marketing">
+      <h2 style="margin-top:0">Marketing & Launch Assets</h2>
+      <p class="muted">Assets and copy templates to bootstrap PR and community traction.</p>
+      <h4>Brand assets</h4>
+      <ul class="muted">
+        <li>SVG & PNG logos (light/dark)</li>
+        <li>Figma file for contributors</li>
+        <li>Press kit: short description, team bios, screenshots</li>
+      </ul>
+
+      <h4 style="margin-top:8px">Announcement template (X / Twitter)</h4>
+      <pre><code>🚀 Launch: raiku-genesis — Open-source AI + Web3 dev platform
+- SDKs, dev node, AI‑Bridge
+- Examples + docs
+Star ⭐ the repo: github.com/your-org/raiku-genesis
+Join Discord: discord.gg/your-invite
+</code></pre>
+
+      <h4 style="margin-top:8px">Discord onboarding message (for moderators)</h4>
+      <pre><code>Welcome to Raiku! 👋
+If you're a dev, start at /examples/hello-agent and open a PR. To apply for Developer role, link your merged PRs and demo video. See #contribute for the checklist.
+</code></pre>
+    </section>
+
+    <section class="card" id="release-checklist">
+      <h2 style="margin-top:0">Release Checklist — Ready for GitHub Release</h2>
+      <ul class="muted">
+        <li>README with badges (CI, coverage, license)</li>
+        <li>License file (MIT recommended for early projects)</li>
+        <li>CODE_OF_CONDUCT.md & CONTRIBUTING.md</li>
+        <li>SECURITY.md and Bug Bounty plan</li>
+        <li>Publishing CI for package registry (npm / ghcr)</li>
+        <li>Tag & release notes template</li>
+      </ul>
+    </section>
+
+    <section class="card" id="legal">
+      <h2 style="margin-top:0">Open Source Licensing & Legal</h2>
+      <p class="muted">Suggested: MIT license for code, Creative Commons for docs. Link to repository CLA if needed (company-backed projects may require contributor license agreements).</p>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>Raiku • Open-source AI × Web3 • Use, fork, contribute. Template created for rapid GitHub launches.</div>
+        <div class="muted">Made for devs — copy into <code>index.html</code> or README and ship. <button class="btn btn-outline" onclick="copyRepo()">Copy repo</button></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function scrollToId(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
+    function copyRepo(){navigator.clipboard.writeText('github.com/your-org/raiku-genesis').then(()=>{alert('Repository name copied: github.com/your-org/raiku-genesis')})}
+  </script>
+</body>
+</html>
